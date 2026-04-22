@@ -32,7 +32,7 @@ _skybox = new SkyBox(skyboxFaces);
 ```
 4. In 'OnRenderFrame' method draw this skybox _**first**_:
 ``` C#
-GL.DeepMask(false);
+GL.DepthMask(false);
 _skybox!.Draw(_view, _projection);
-GL.DeepMask(true);
+GL.DepthMask(true);
 ```
