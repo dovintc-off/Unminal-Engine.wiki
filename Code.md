@@ -14,3 +14,25 @@ dotnet run
 **2.** Create various modules in a folder **`./src/`**<br>
 **3.** If a module contains more than 1 file, you should put it in a separate folder. For example **`./src/ModuleName/`**<br>
 **4.** Use a single [namespace](https://wikipedia.org/wiki/namespace) in modules i.e. **`namespace EOCS;`**<br>
+## Engine Functions
+### SkyBox
+1. Import SkyBox Module: `using EOCS.SkyBox;`
+2. Create Base variable 'SkyBox? _skybox;'
+3. In 'OnLoad' method create skybox: 
+``` C#
+string[] skyboxFaces = {
+    "PathToRight.png",
+    "PathToLeft.png",
+    "PathToTop.png",
+    "PathToBottom.png",
+    "PathToFront.png",
+    "PathToBack.png"
+};
+_skybox = new SkyBox(skyboxFaces);
+```
+4. In 'OnRenderFrame' method draw this skybox _**first**_:
+``` C#
+GL.DeepMask(false);
+_skybox!.Draw(_view, _projection);
+GL.DeepMask(true);
+```
