@@ -16,7 +16,7 @@ dotnet run
 **4.** Use a single [namespace](https://wikipedia.org/wiki/namespace) in modules i.e. **`namespace Unminal;`**<br>
 ## Engine Functions
 ### SkyBox
-1. Import SkyBox Module: `using Unminal.SkyBox;`
+1. Import SkyBox Module: `using Unminal.Render.SkyBox;`
 2. Create Base variable 'SkyBox? _skybox;'
 3. In 'OnLoad' method create skybox: 
 ``` C#
